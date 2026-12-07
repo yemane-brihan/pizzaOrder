@@ -1,11 +1,22 @@
+import java.util.Scanner;
+
 public class Main {
-      public static void main(String[] args) {
-        Pizza pizza1 = new Pizza("Pepperoni", 250, "Medium");
-        SpecialPizza sp = new SpecialPizza("Special pepperoni", 300, "Large",true);
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        Menu menu = new Menu();
+        menu.loadDefaultMenu();
+        Cart cart = new Cart();
+
+        menu.displayMenu();
+        int index = scanner.nextInt();
+        Pizza selectePizza = menu.getPizza(index);
+
         
-        sp.getPrice();
-        sp.displayInfo();
- 
+        cart.addToCart(selectePizza);
+        cart.displayCart();
+        System.out.println("Total:" + cart.calculateTotal());
+        scanner.close();
 
     }
 }
