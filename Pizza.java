@@ -47,11 +47,5 @@ public class Pizza {
         System.out.println("Size:" + size);
     }
 
-    public static void main(String[] args) {
-        Pizza pizza1 = new Pizza("Pepperoni", 250, "Medium");
-        pizza1.displayInfo();
-        pizza1.setPrice(200);
-        pizza1.displayInfo();
-
-    }
+  
 }
