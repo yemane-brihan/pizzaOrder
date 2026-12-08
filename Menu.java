@@ -23,4 +23,8 @@ public class Menu {
         return menu.get(index);
     }
 
+    public int getMenuSize(){
+        return menu.size();
+    }
+
 }
