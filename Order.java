@@ -1,20 +1,23 @@
 
 import java.util.Date;
+import java.util.Random;
 
 public class Order {
-    private int quantity;
     private int orderId;
-    private double totalPrice;
     private Date orderDate;
-    private String paymentStatus;
 
     public void getCustemersInfo(Customer customer) {
         customer.displayInfo();
+        Random random = new Random();
+        orderId = random.nextInt(100);
+        System.out.println("Your id:" + orderId);
+        System.out.println("You have orderd this product" + orderDate);
 
     }
 
     public void totalPrice(Cart cart) {
 
-        System.out.println(cart.calculateTotal(cart.getQuantity()));
+        System.out.println("Total Price"+cart.calculateTotal(cart.getQuantity()));
+
     }
 }

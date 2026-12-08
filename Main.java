@@ -11,12 +11,14 @@ public class Main {
         boolean isSelected = false;
         int quantity = 1;
         int choise = 0;
+
         while (choise != 5) {
             System.out.println("1.Dislay Menu");
             System.out.println("2.Add to cart");
             System.out.println("3.Dispaly Cart");
             System.out.println("4.Order");
             System.out.println("5.Total price/Exit With out order");
+
             choise = scanner.nextInt();
             switch (choise) {
 
@@ -28,6 +30,7 @@ public class Main {
                     System.out.println("Enter Pizza number:");
                     if (scanner.hasNextInt()) {
                         int index = scanner.nextInt();
+                        
                         if (index >= 1 && index <= menu.getMenuSize()) {
                             Pizza selectePizza = menu.getPizza(index - 1);
                             System.out.println("Enter Quantity");
@@ -59,8 +62,10 @@ public class Main {
                         Customer customer = new Customer();
                         customer.enterUsersInfo(scanner);
                         customer.displayInfo();
+                        
 
                         Order order = new Order();
+                        order.getCustemersInfo(customer);
                         order.totalPrice(cart);
                     }
 
