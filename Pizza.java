@@ -7,9 +7,13 @@ public class Pizza {
     private double price;
     private String size;
 
-    Pizza(String name, double price, String size) {
+    Pizza(String name,double price){
         this.name = name;
         this.price = price;
+    }
+
+    Pizza(String name, double price, String size) {
+       this(name, price);
         this.size = size;
     }
 

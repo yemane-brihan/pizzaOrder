@@ -5,7 +5,7 @@ public class Menu {
 
     public void addPizza(Pizza pizza) {
         menu.add(pizza);
-    }
+     }
 
     public void displayMenu() {
         for (Pizza pizza : menu) {
@@ -14,10 +14,10 @@ public class Menu {
         }
     }
 
-    public void loadDefaultMenu(){
-        addPizza(new Pizza("Pepe", 20, "medium"));
-        addPizza(new SpecialPizza("Chiken", 1000, "Small", true));
-    }
+    // public void loadDefaultMenu(){
+    //     addPizza(new Pizza("Pepe", 20, "medium"));
+    //     addPizza(new SpecialPizza("Chiken", 1000, "Small", true));
+    // }
 
     public Pizza getPizza(int index) {
         return menu.get(index);

@@ -2,33 +2,34 @@
 import java.util.ArrayList;
 
 public class Cart {
+
     private int quantity;
-    private ArrayList<Pizza> items = new ArrayList<>();
+    private ArrayList<CartItem> items = new ArrayList<>();
 
-    public void addToCart(Pizza pizza) {
+    public void addToCart(CartItem cartitem) {
 
-        items.add(pizza);
+        items.add(cartitem);
     }
 
     public void displayCart() {
-        for (Pizza pizza : items) {
-            pizza.displayInfo();
+        for (CartItem cartitem : items) {
+            cartitem.getPizza().displayInfo();
         }
     }
 
     public double calculateTotal(int quantity) {
-      double total =0;
-      for(Pizza pizza:items){
-        total+=pizza.getPrice()*quantity;
-      }
-      return  total;
+        double total = 0;
+        for (CartItem carditem : items) {
+            total += carditem.subTotal();
+        }
+        return total;
     }
 
-    public void setQunatity(int quantity){
+    public void setQunatity(int quantity) {
         this.quantity = quantity;
     }
 
-    public int getQuantity(){
+    public int getQuantity() {
         return quantity;
     }
 }

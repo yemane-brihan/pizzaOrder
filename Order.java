@@ -10,9 +10,13 @@ public class Order {
         customer.displayInfo();
         Random random = new Random();
         orderId = random.nextInt(100);
-        System.out.println("Your id:" + orderId);
-        System.out.println("You have orderd this product" + orderDate);
 
+        System.out.println("Your id:" + orderId);
+        System.out.println("You have orderd this product" +getDate() );
+
+    }
+    public Date getDate(){
+        return orderDate;
     }
 
     public void totalPrice(Cart cart) {

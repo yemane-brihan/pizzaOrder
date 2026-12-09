@@ -5,7 +5,6 @@ public class Customer {
     private String address;
     private int phone;
     private String email;
-       
 
     public void setName(String name) {
         this.name = name;
@@ -41,24 +40,42 @@ public class Customer {
     public String getEmail() {
         return email;
     }
- public void displayInfo() {
-        System.out.println("Name: " + name);
-        System.out.println("Address: " + address);
-        System.out.println("Phone: " + phone);
-        System.out.println("Email: " + email);
+
+    public void displayInfo() {
+        System.out.println("Name: " + getName());
+        System.out.println("Address: " + getAddress());
+        System.out.println("Phone: " + getPhone());
+        System.out.println("Email: " + getEmail());
     }
+
     public void enterUsersInfo(Scanner scanner) {
 
-     
         System.out.println("Enter Name:");
+        scanner.next();
         String name = scanner.nextLine();
+
         System.out.println("Address");
         String address = scanner.nextLine();
+
         System.out.println("Phone:");
         int phone = scanner.nextInt();
-        System.out.println("Email should include @");
+
         scanner.nextLine();
-        String email = scanner.nextLine();
+        System.out.println("Email:");
+        boolean isCorrect = true;
+        while (isCorrect) {
+            String email = scanner.nextLine();
+            if (email.contains("@")) {
+                this.email = email;
+                isCorrect = false;
+
+            } else {
+
+                System.out.println("Email should include @");
+
+            }
+
+        }
 
         setName(name);
         setAddress(address);
@@ -67,6 +84,4 @@ public class Customer {
 
     }
 
-   
-     
 }
