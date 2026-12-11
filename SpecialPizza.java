@@ -1,8 +1,8 @@
 public class SpecialPizza extends Pizza {
     private boolean extraCheese;
 
-    public SpecialPizza(String name, double price, String size, boolean extraCheese) {
-        super(name, price, size);
+    public SpecialPizza(String name, double price, boolean extraCheese) {
+        super(name, price);
         this.extraCheese = extraCheese;
     }
     @Override 

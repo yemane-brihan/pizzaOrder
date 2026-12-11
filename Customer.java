@@ -51,7 +51,7 @@ public class Customer {
     public void enterUsersInfo(Scanner scanner) {
 
         System.out.println("Enter Name:");
-        scanner.next();
+        scanner.nextLine();
         String name = scanner.nextLine();
 
         System.out.println("Address");

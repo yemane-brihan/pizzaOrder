@@ -14,6 +14,8 @@ public class Cart {
     public void displayCart() {
         for (CartItem cartitem : items) {
             cartitem.getPizza().displayInfo();
+            System.out.println("Quantity:" + cartitem.getQuantity());
+            System.out.println("Subtotal:" + cartitem.subTotal());
         }
     }
 

@@ -1,21 +1,15 @@
-/**
- * Pizza
- */
+
 public class Pizza {
 
     private String name;
     private double price;
-    private String size;
+
 
     Pizza(String name,double price){
         this.name = name;
         this.price = price;
     }
 
-    Pizza(String name, double price, String size) {
-       this(name, price);
-        this.size = size;
-    }
 
     public void setPrice(double price) {
         if (price > 0)
@@ -37,18 +31,12 @@ public class Pizza {
         return name;
     }
 
-    public String getSize() {
-        return size;
-    }
-
-    public void setSize(String size) {
-        this.size = size;
-    }
+  
 
     public void displayInfo() {
-        System.out.println("Name:" + name);
+        System.out.println("Pizza:" + name);
         System.out.println("Price:" + price);
-        System.out.println("Size:" + size);
+
     }
 
   

@@ -7,20 +7,18 @@ public class Main {
 
         Menu menu = new Menu();
         Cart cart = new Cart();
-        // menu.loadDefaultMenu();
+      
 
         menu.addPizza(new Pizza("vegitable", 2000));
         menu.addPizza(new Pizza("Chicken", 1000));
         menu.addPizza(new Pizza("Special pizza", 400));
-        menu.addPizza(new Pizza("yemane", 200));
+        menu.addPizza(new Pizza("Spe", 200));
         menu.addPizza(new Pizza("Vegitable", 300));
 
         
 
-        Cart car1 = new Cart();
-
         boolean isSelected = false;
-         int quantity = 1;
+        int quantity = 1;
         int choise = 0;
 
         while (choise != 5) {
@@ -40,33 +38,32 @@ public class Main {
                 case 2:
                     System.out.println("Enter Pizza number:");
                     if (scanner.hasNextInt()) {
-                    int index = scanner.nextInt();
+                        int index = scanner.nextInt();
 
-                    if (index >= 1 && index <= menu.getMenuSize()) {
-                    Pizza selectePizza = menu.getPizza(index - 1);
-                    System.out.println("Enter Quantity");
-                    quantity = scanner.nextInt();
-                    cart.setQunatity(quantity);
+                        if (index >= 1 && index <= menu.getMenuSize()) {
+                            Pizza selectePizza = menu.getPizza(index - 1);
+                            System.out.println("Enter Quantity");
+                            quantity = scanner.nextInt();
+                            cart.setQunatity(quantity);
 
-                    CartItem cartitem = new CartItem(selectePizza, quantity);
-                    cartitem.subTotal();
-                    cartitem.displayCartItem();
+                            CartItem cartitem = new CartItem(selectePizza, quantity);
+                            cartitem.subTotal();
+                            cartitem.displayCartItem();
 
-                 
-                    cart.addToCart(cartitem);
-                    System.out.println("Pizza added to cart!");
-                    System.out.println("Total price:" + cart.calculateTotal(cart.getQuantity()));
+                            cart.addToCart(cartitem);
+                            System.out.println("Pizza added to cart!");
+                            System.out.println("Total price:" + cart.calculateTotal(cart.getQuantity()));
 
-                    System.out.println("===============");
-                    isSelected = true;
+                            System.out.println("===============");
+                            isSelected = true;
 
+                        } else {
+                            System.out.println("Invalid input\n");
+                        }
                     } else {
-                    System.out.println("Invalid input\n");
-                    }
-                    } else {
-                    System.out.println("Please enter number\n");
-                    System.out.println("===============");
-                    scanner.next();
+                        System.out.println("Please enter number\n");
+                        System.out.println("===============");
+                        scanner.next();
                     }
                     break;
 
@@ -93,7 +90,7 @@ public class Main {
 
                     break;
                 case 5:
-                    System.out.println("Total Price: " + car1.calculateTotal(car1.getQuantity()));
+                    System.out.println("Thank YOu!");
                     break;
 
                 default:

@@ -17,6 +17,7 @@ public class CartItem {
 
     public void displayCartItem() {
         pizza.displayInfo();
+       
     }
 
     public Pizza getPizza() {
